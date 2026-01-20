@@ -1,0 +1,61 @@
+# Data files
+data/
+*.png
+*.jpg
+*.jpeg
+
+# Model files
+models/
+*.h5
+*.keras
+*.pth
+*.pkl
+
+# Output files
+outputs/
+logs/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Environment
+.env
+.streamlit/
+
+# OS
+.DS_Store
+Thumbs.db

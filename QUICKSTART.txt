@@ -1,0 +1,201 @@
+"""
+Quick Start Guide for Brain Tumor Detection Project
+"""
+
+# ============================================================================
+# QUICK START GUIDE
+# ============================================================================
+
+print("""
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    BRAIN TUMOR DETECTION - QUICK START                    ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+## STEP 1: INSTALLATION
+
+1. Create virtual environment:
+   python -m venv venv
+   
+2. Activate it:
+   # On Windows:
+   venv\\Scripts\\activate
+   
+   # On Linux/Mac:
+   source venv/bin/activate
+
+3. Install dependencies:
+   pip install -r requirements.txt
+
+## STEP 2: PREPARE DATA
+
+Option A - Using Dummy Data (for testing):
+   python train_model.py --create-dummy-data --dummy-samples 100
+
+Option B - Using Your Own Dataset:
+   1. Create directories: data/tumor/ and data/no_tumor/
+   2. Place MRI images in respective directories
+   3. Run: python train_model.py
+
+## STEP 3: TRAIN MODEL
+
+Basic training:
+   python train_model.py --create-dummy-data --epochs 20
+
+Advanced training:
+   python train_model.py \\
+       --base-model VGG16 \\
+       --epochs 50 \\
+       --batch-size 32 \\
+       --learning-rate 0.001
+
+## STEP 4: RUN WEB APP
+
+Start Streamlit app:
+   streamlit run app.py
+
+The app will open at: http://localhost:8501
+
+## STEP 5: USE THE APP
+
+1. Home Tab:
+   - Read project overview
+   - Understand the problem
+
+2. Upload & Predict Tab:
+   - Upload MRI image or use sample
+   - Get prediction with confidence
+   - Generate Grad-CAM visualization
+
+3. About Tab:
+   - Detailed project information
+   - Problem statement
+   - Model details
+
+4. Model Info Tab:
+   - Model architecture
+   - Parameters count
+   - Layer information
+
+═════════════════════════════════════════════════════════════════════════════
+
+## EXPECTED OUTPUTS
+
+After training, you'll find:
+
+outputs/
+├── confusion_matrix.png          ← Model performance visualization
+├── roc_curve.png                 ← ROC curve
+├── precision_recall_curve.png    ← Precision-recall trade-off
+├── training_curves.png           ← Training history
+├── sample_predictions.png        ← Sample predictions
+├── class_distribution.png        ← Data distribution
+├── gradcam_visualization.png     ← Explainability visualization
+├── training_summary.json         ← Training metrics
+└── metrics_history.json          ← Epoch-wise metrics
+
+models/
+├── best_model.h5                 ← Best model (used by app)
+└── VGG16_model.h5                ← Full model
+
+═════════════════════════════════════════════════════════════════════════════
+
+## PYTHON API USAGE
+
+import sys
+sys.path.insert(0, 'src')
+
+from data_loader import BrainTumorDataLoader
+from model_builder import create_model
+from evaluate import ModelEvaluator
+
+# Load data
+loader = BrainTumorDataLoader()
+dataset = loader.prepare_dataset('data/tumor', 'data/no_tumor')
+
+# Create and train model
+model = create_model(model_type='transfer', base_model='VGG16')
+model.fit(
+    dataset['X_train'], dataset['y_train'],
+    validation_data=(dataset['X_val'], dataset['y_val']),
+    epochs=50,
+    batch_size=32
+)
+
+# Evaluate
+evaluator = ModelEvaluator(model)
+results = evaluator.evaluate(dataset['X_test'], dataset['y_test'])
+
+print(f"Accuracy: {results['accuracy']:.4f}")
+print(f"ROC-AUC: {results['roc_auc']:.4f}")
+
+═════════════════════════════════════════════════════════════════════════════
+
+## TROUBLESHOOTING
+
+1. Out of Memory Error:
+   → Reduce batch size: --batch-size 16
+   → Reduce image size in code
+   → Use GPU: Check TensorFlow GPU setup
+
+2. Model not found for Streamlit:
+   → Train model first: python train_model.py --create-dummy-data
+   → Check models/ directory exists
+   → Check best_model.h5 exists
+
+3. Image loading errors:
+   → Check image format (PNG, JPG, JPEG, BMP)
+   → Check image is not corrupted
+   → Try sample image from app
+
+4. Slow training:
+   → Use GPU: Install CUDA/cuDNN
+   → Reduce number of samples
+   → Reduce image size
+
+═════════════════════════════════════════════════════════════════════════════
+
+## PROJECT STRUCTURE
+
+brain_tumor_detection/
+├── data/                 # Your dataset
+├── models/              # Trained models
+├── outputs/             # Training outputs
+├── notebooks/           # Jupyter notebooks
+├── src/
+│   ├── data_loader.py           # Data handling
+│   ├── model_builder.py         # Model architecture
+│   ├── train.py                 # Training logic
+│   ├── evaluate.py              # Evaluation
+│   └── grad_cam.py              # Explainability
+├── app.py               # Streamlit app
+├── train_model.py       # Training script
+├── requirements.txt     # Dependencies
+└── README.md            # Full documentation
+
+═════════════════════════════════════════════════════════════════════════════
+
+## NEXT STEPS
+
+1. Explore the code in src/ directory
+2. Experiment with different hyperparameters
+3. Try different base models (VGG16, InceptionV3)
+4. Prepare real dataset and train
+5. Deploy the app to production
+6. Integrate with medical systems
+
+═════════════════════════════════════════════════════════════════════════════
+
+## IMPORTANT REMINDER
+
+⚠️  This is an EDUCATIONAL project for research purposes only.
+    
+    NOT FOR CLINICAL USE - Always consult medical professionals
+    for brain tumor diagnosis and treatment.
+
+═════════════════════════════════════════════════════════════════════════════
+
+Need help? Check README.md for detailed documentation.
+Happy learning! 🚀
+
+╚════════════════════════════════════════════════════════════════════════════╝
+""")
